@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="p2bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f101a" />
+      <stop offset="100%" stop-color="#09090e" />
+    </linearGradient>
+    <radialGradient id="p2glow" cx="25%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p2bg)" />
+  <rect width="800" height="500" fill="url(#p2glow)" />
+  <rect x="64" y="56" width="672" height="388" rx="16" fill="#131522" stroke="#24273d" stroke-width="1.5" />
+  <rect x="64" y="56" width="160" height="388" rx="16" fill="#161929" />
+  <rect x="92" y="92" width="104" height="14" rx="7" fill="#29304a" />
+  <rect x="92" y="132" width="84" height="10" rx="5" fill="#20253a" />
+  <rect x="92" y="158" width="96" height="10" rx="5" fill="#20253a" />
+  <rect x="92" y="184" width="76" height="10" rx="5" fill="#20253a" />
+  <rect x="256" y="92" width="260" height="24" rx="6" fill="#1e2438" />
+  <rect x="540" y="90" width="164" height="34" rx="10" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-opacity="0.45" />
+  <text x="622" y="112" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">PROJECT 02</text>
+  <rect x="256" y="146" width="448" height="132" rx="12" fill="#0e101b" stroke="#242942" />
+  <rect x="256" y="296" width="214" height="116" rx="12" fill="#0e101b" stroke="#242942" />
+  <rect x="490" y="296" width="214" height="116" rx="12" fill="#0e101b" stroke="#242942" />
+  <text x="480" y="217" text-anchor="middle" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">Screenshot Placeholder — Project 2</text>
+</svg>

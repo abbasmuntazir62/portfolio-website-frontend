@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth" data-theme-preset="cobalt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syed Muntazir Abbas | Full Stack Developer (MERN Stack)</title>
+    <meta
+      name="description"
+      content="Portfolio of Syed Muntazir Abbas — Full Stack Developer specializing in the MERN stack (React.js, Node.js, Express.js, MongoDB), Java & DSA, and B.Tech CSE '28 student at ITS Engineering College."
+    />
+    <meta
+      name="keywords"
+      content="Syed Muntazir Abbas, Full Stack Developer, MERN Stack Developer, React.js, Node.js, Express.js, MongoDB, Java, DSA, Portfolio"
+    />
+    <meta name="author" content="Syed Muntazir Abbas" />
+
+    <!-- Open Graph Metadata -->
+    <meta
+      property="og:title"
+      content="Syed Muntazir Abbas | Full Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Third-year B.Tech CSE student & MERN Stack Developer building modern, scalable, and user-focused web applications."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Syed Muntazir Abbas | Full Stack Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Full Stack Developer | MERN Stack | React.js | Node.js | Express.js | MongoDB | Java & DSA | B.Tech CSE '28"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var savedMode = localStorage.getItem("portfolio-theme");
+          if (savedMode === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+          var savedPreset = localStorage.getItem("portfolio-accent");
+          if (savedPreset) {
+            document.documentElement.setAttribute("data-theme-preset", savedPreset);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-surface-light text-zinc-900 dark:bg-surface-dark dark:text-zinc-100 antialiased selection:bg-brand/20 selection:text-brand-light"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

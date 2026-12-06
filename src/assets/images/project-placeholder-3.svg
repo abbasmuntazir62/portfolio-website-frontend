@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="p3bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d121a" />
+      <stop offset="100%" stop-color="#09090e" />
+    </linearGradient>
+    <radialGradient id="p3glow" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p3bg)" />
+  <rect width="800" height="500" fill="url(#p3glow)" />
+  <rect x="64" y="56" width="672" height="388" rx="16" fill="#121622" stroke="#232a3e" stroke-width="1.5" />
+  <rect x="96" y="92" width="164" height="34" rx="10" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-opacity="0.45" />
+  <text x="178" y="114" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">PROJECT 03</text>
+  <rect x="96" y="150" width="608" height="260" rx="14" fill="#0d1019" stroke="#22283d" />
+  <path d="M140 340L240 270L340 305L460 215L570 250L660 190" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+  <circle cx="460" cy="215" r="5" fill="#6366f1" />
+  <circle cx="660" cy="190" r="5" fill="#3b82f6" />
+  <text x="400" y="378" text-anchor="middle" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">Screenshot Placeholder — Project 3</text>
+</svg>

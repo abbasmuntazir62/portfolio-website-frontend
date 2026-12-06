@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  [data-theme-preset="cobalt"] {
+    --brand-rgb: 59 130 246;
+    --brand-hover-rgb: 37 99 235;
+    --brand-light-rgb: 96 165 250;
+    --brand-dark-rgb: 37 99 235;
+    --surface-dark-rgb: 9 9 11;
+    --surface-card-rgb: 17 17 22;
+  }
+
+  [data-theme-preset="violet"] {
+    --brand-rgb: 139 92 246;
+    --brand-hover-rgb: 124 58 237;
+    --brand-light-rgb: 167 139 250;
+    --brand-dark-rgb: 109 40 217;
+    --surface-dark-rgb: 9 8 15;
+    --surface-card-rgb: 17 15 27;
+  }
+
+  [data-theme-preset="emerald"] {
+    --brand-rgb: 16 185 129;
+    --brand-hover-rgb: 5 150 105;
+    --brand-light-rgb: 52 211 153;
+    --brand-dark-rgb: 4 120 87;
+    --surface-dark-rgb: 7 11 10;
+    --surface-card-rgb: 13 20 18;
+  }
+
+  [data-theme-preset="amber"] {
+    --brand-rgb: 245 158 11;
+    --brand-hover-rgb: 217 119 6;
+    --brand-light-rgb: 251 191 36;
+    --brand-dark-rgb: 180 83 9;
+    --surface-dark-rgb: 11 10 8;
+    --surface-card-rgb: 21 19 15;
+  }
+
+  [data-theme-preset="crimson"] {
+    --brand-rgb: 244 63 94;
+    --brand-hover-rgb: 225 29 72;
+    --brand-light-rgb: 251 113 133;
+    --brand-dark-rgb: 190 18 60;
+    --surface-dark-rgb: 12 8 10;
+    --surface-card-rgb: 22 15 19;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
