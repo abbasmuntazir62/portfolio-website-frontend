@@ -1,10 +1,11 @@
-import { isSupabaseConfigured, supabase } from "../lib/supabase";
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DEFAULT_API_BASE_URL = "https://portfolio-website-backend-lovat.vercel.app";
 
 const MAX_LENGTHS = {
   name: 120,
   email: 254,
+  purpose: 120,
+  budget: 80,
   subject: 200,
   message: 5000,
 };
@@ -24,16 +25,26 @@ function sanitizeMessageBody(value, maxLength) {
     .slice(0, maxLength);
 }
 
+export function getApiBaseUrl() {
+  const configured = import.meta.env.VITE_API_BASE_URL;
+  const base =
+    typeof configured === "string" && configured.trim()
+      ? configured.trim()
+      : DEFAULT_API_BASE_URL;
+  return base.replace(/\/+$/, "");
+}
+
 /**
- * Validates and formats raw contact form fields into the `contact_messages` schema.
+ * Validates and formats raw contact form fields for POST /api/contact.
  * Returns `{ errors, payload }`.
  */
 export function validateContactForm(formData) {
   const errors = {};
   const name = sanitizeSingleLine(formData.fullName, MAX_LENGTHS.name);
   const email = sanitizeSingleLine(formData.email, MAX_LENGTHS.email).toLowerCase();
-  const purpose = sanitizeSingleLine(formData.purpose, 120);
-  const budget = sanitizeSingleLine(formData.budget, 80);
+  const purpose = sanitizeSingleLine(formData.purpose, MAX_LENGTHS.purpose);
+  const budget =
+    sanitizeSingleLine(formData.budget, MAX_LENGTHS.budget) || "Not Decided";
   const message = sanitizeMessageBody(formData.message, MAX_LENGTHS.message);
 
   if (name.length < 2) {
@@ -62,8 +73,11 @@ export function validateContactForm(formData) {
   return {
     errors,
     payload: {
+      fullName: name,
       name,
       email,
+      purpose,
+      budget,
       subject,
       message,
     },
@@ -71,47 +85,50 @@ export function validateContactForm(formData) {
 }
 
 /**
- * Inserts a validated contact inquiry into the Supabase `contact_messages` table.
- * Intentionally omits `.select()` so anonymous inserts work with INSERT-only RLS.
+ * Submits a validated contact inquiry to the deployed Express backend (POST /api/contact).
  */
-export async function submitContactMessage(payload) {
-  if (!isSupabaseConfigured || !supabase) {
-    throw new Error(
-      "Contact form backend is not configured yet. Please set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local."
-    );
-  }
+export async function submitContactMessage(
+  payload,
+  { website = "", formLoadedAt } = {}
+) {
+  const apiBaseUrl = getApiBaseUrl();
 
-  let result;
+  let response;
   try {
-    result = await supabase.from("contact_messages").insert([
-      {
+    response = await fetch(`${apiBaseUrl}/api/contact`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fullName: payload.fullName || payload.name,
         name: payload.name,
         email: payload.email,
+        purpose: payload.purpose,
+        budget: payload.budget,
         subject: payload.subject,
         message: payload.message,
-      },
-    ]);
-  } catch (networkErr) {
+        website,
+        formLoadedAt,
+      }),
+    });
+  } catch {
     throw new Error(
-      networkErr?.message ||
-        "Network error while sending your message. Please check your connection and try again."
+      "Unable to reach the contact server. Please check your internet connection or try again shortly."
     );
   }
 
-  if (result.error) {
-    const { code, message } = result.error;
-    if (code === "42501") {
-      throw new Error(
-        "Database permission denied. Please ensure Row Level Security allows anonymous inserts on contact_messages."
-      );
-    }
-    if (code === "42P01" || code === "PGRST205") {
-      throw new Error(
-        "The contact_messages table was not found in Supabase. Please verify the table exists in the public schema."
-      );
-    }
-    throw new Error(
-      message || "Unable to send your message right now. Please try again."
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || !data.success) {
+    const err = new Error(
+      data.message || "Unable to send your message right now. Please try again."
     );
+    if (data.errors && typeof data.errors === "object") {
+      err.fieldErrors = data.errors;
+    }
+    throw err;
   }
+
+  return data;
 }

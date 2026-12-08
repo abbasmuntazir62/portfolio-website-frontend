@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertCircle,
@@ -39,6 +39,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState(null); // { type: "success" | "error", text: string }
   const [whatsappNotice, setWhatsappNotice] = useState(false);
+  const formLoadedAtRef = useRef(Date.now());
 
   const verifiedWhatsAppUrl = getVerifiedWhatsAppLink();
 
@@ -75,15 +76,24 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      await submitContactMessage(payload);
+      const result = await submitContactMessage(payload, {
+        website: formData.website,
+        formLoadedAt: formLoadedAtRef.current,
+      });
 
       setSubmitState({
         type: "success",
-        text: "Thank you! Your message has been sent successfully and I will respond shortly.",
+        text:
+          result?.message ||
+          "Thank you! Your message has been sent successfully and I will respond shortly.",
       });
       setFormData(INITIAL_FORM);
       setFieldErrors({});
+      formLoadedAtRef.current = Date.now();
     } catch (err) {
+      if (err?.fieldErrors) {
+        setFieldErrors(err.fieldErrors);
+      }
       setSubmitState({
         type: "error",
         text:
