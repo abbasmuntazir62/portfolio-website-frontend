@@ -22,9 +22,21 @@ export default function Navbar({
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setMobileOpen(false);
+
     const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!target) return;
+
+    const headerOffset = 68;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth",
+    });
+
+    if (window.history?.replaceState) {
+      window.history.replaceState(null, "", `#${id}`);
     }
   };
 
@@ -120,11 +132,11 @@ export default function Navbar({
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden border-b border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-surface-dark/95 backdrop-blur-xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="lg:hidden absolute left-0 right-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-surface-dark/95 backdrop-blur-xl shadow-xl"
           >
             <div className="mx-auto max-w-6xl px-4 py-4 space-y-1">
               {navLinks.map((link) => {
@@ -134,7 +146,7 @@ export default function Navbar({
                     key={link.id}
                     href={`#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                    className={`block touch-manipulation rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-brand/10 text-brand-dark dark:text-brand-light"
                         : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5"
