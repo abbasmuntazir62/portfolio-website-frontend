@@ -1,5 +1,5 @@
 import profilePhoto from "../assets/images/profile.jpg";
-import projectPlaceholder1 from "../assets/images/project-placeholder-1.svg";
+import agrisetuPreview from "../assets/images/agrisetu-preview.jpg";
 import projectPlaceholder2 from "../assets/images/project-placeholder-2.svg";
 import projectPlaceholder3 from "../assets/images/project-placeholder-3.svg";
 import sihCertificate from "../assets/certificates/sih-2026.jpg";
@@ -170,18 +170,25 @@ export const skillCategories = [
 export const projectsData = [
   {
     id: "project-1",
-    name: "Project 1",
-    image: projectPlaceholder1,
+    name: "AgriSetu – Smart Agricultural Procurement Platform",
+    image: agrisetuPreview,
     description:
-      "Short project description placeholder. Replace this text with a concise overview of the problem solved, architecture, and user impact.",
-    technologies: ["Technology 1", "Technology 2", "Technology 3"],
-    features: [
-      "Key feature placeholder 1 — core functionality highlight.",
-      "Key feature placeholder 2 — performance or UX highlight.",
-      "Key feature placeholder 3 — backend or integration highlight.",
+      "AgriSetu is a smart agricultural procurement platform that connects farmers with procurement centres through a digital system. It simplifies crop submissions, quality approvals, procurement tracking and payment monitoring, ensuring a transparent and efficient procurement process.",
+    technologies: [
+      "React.js",
+      "Vite.js",
+      "JavaScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS",
     ],
-    liveUrl: "",
-    githubUrl: "",
+    features: [
+      "Digital Crop Submission — Enables farmers to submit crop details digitally and simplifies the procurement process.",
+      "Transparent Quality Approval — Provides quality approval tracking and clear procurement status updates.",
+      "Real-Time Tracking & Payments — Helps monitor procurement activities, analytics and payment progress.",
+    ],
+    liveUrl: "https://agri-setu-frontend.vercel.app/",
+    githubUrl: "https://github.com/abbasmuntazir62/AgriSetu-Frontend-",
   },
   {
     id: "project-2",

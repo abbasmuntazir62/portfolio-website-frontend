@@ -61,7 +61,7 @@ export default function Projects() {
                 <img
                   src={project.image}
                   alt={`${project.name} preview`}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
               </div>
@@ -98,7 +98,7 @@ export default function Projects() {
                 </div>
 
                 {/* Technologies */}
-                <div className="mt-5 flex flex-wrap gap-1.5">
+                <div className="mt-5 mb-6 flex flex-wrap gap-1.5">
                   {project.technologies.map((tech, idx) => (
                     <span
                       key={idx}
@@ -110,7 +110,7 @@ export default function Projects() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-6 pt-5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center gap-3">
+                <div className="mt-auto pt-5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center gap-3">
                   <a
                     href={project.liveUrl || "#projects"}
                     target={project.liveUrl ? "_blank" : undefined}
