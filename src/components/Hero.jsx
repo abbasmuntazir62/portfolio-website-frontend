@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Download,
   Github,
   Instagram,
   Linkedin,
@@ -10,7 +9,7 @@ import {
 } from "lucide-react";
 import { contactInfo, personalInfo } from "../data/portfolioData";
 
-export default function Hero({ onDownloadResume, isDownloadingResume }) {
+export default function Hero() {
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -71,16 +70,6 @@ export default function Hero({ onDownloadResume, isDownloadingResume }) {
               >
                 <span>View My Projects</span>
                 <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onDownloadResume}
-                disabled={isDownloadingResume}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/[0.04] px-5 py-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-white/[0.08] transition-all hover:-translate-y-0.5 disabled:opacity-60"
-              >
-                <Download className="h-4 w-4" />
-                <span>Download Resume</span>
               </button>
 
               <button

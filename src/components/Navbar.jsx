@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navLinks, personalInfo } from "../data/portfolioData";
 
 export default function Navbar({
   activeSection,
   isDark,
   onToggleTheme,
-  onDownloadResume,
-  isDownloadingResume,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -108,16 +106,6 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={onDownloadResume}
-            disabled={isDownloadingResume}
-            className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-white transition-colors disabled:opacity-60"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Resume</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
@@ -156,20 +144,6 @@ export default function Navbar({
                   </a>
                 );
               })}
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onDownloadResume();
-                  }}
-                  disabled={isDownloadingResume}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Download Resume</span>
-                </button>
-              </div>
             </div>
           </motion.div>
         )}
