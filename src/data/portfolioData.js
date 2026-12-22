@@ -143,7 +143,7 @@ export const skillCategories = [
     iconKey: "database",
     items: [
       { name: "MongoDB", tag: "NoSQL Document Store" },
-      { name: "Supabase", tag: "PostgreSQL & BaaS" },
+      { name: "Supabase", tag: "" },
       { name: "Firebase", tag: "Cloud Backend" },
     ],
   },
