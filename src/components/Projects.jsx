@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ExternalLink, FolderGit2, Github } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, FolderGit2, Github } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { projectsData } from "../data/portfolioData";
 
@@ -111,36 +111,45 @@ export default function Projects() {
 
                 {/* Action Buttons */}
                 <div className="mt-auto pt-5 border-t border-zinc-100 dark:border-white/[0.06] flex items-center gap-3">
-                  <a
-                    href={project.liveUrl || "#projects"}
-                    target={project.liveUrl ? "_blank" : undefined}
-                    rel={project.liveUrl ? "noopener noreferrer" : undefined}
-                    onClick={(e) =>
-                      handleLinkClick(e, project.liveUrl, project.name, "Live")
-                    }
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover transition-colors"
-                  >
-                    <span>View Live Project</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  {project.liveUrl || project.githubUrl ? (
+                    <>
+                      <a
+                        href={project.liveUrl || "#projects"}
+                        target={project.liveUrl ? "_blank" : undefined}
+                        rel={project.liveUrl ? "noopener noreferrer" : undefined}
+                        onClick={(e) =>
+                          handleLinkClick(e, project.liveUrl, project.name, "Live")
+                        }
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover transition-colors"
+                      >
+                        <span>View Live Project</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
 
-                  <a
-                    href={project.githubUrl || "#projects"}
-                    target={project.githubUrl ? "_blank" : undefined}
-                    rel={project.githubUrl ? "noopener noreferrer" : undefined}
-                    onClick={(e) =>
-                      handleLinkClick(
-                        e,
-                        project.githubUrl,
-                        project.name,
-                        "GitHub Repository"
-                      )
-                    }
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-colors"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    <span>GitHub Repository</span>
-                  </a>
+                      <a
+                        href={project.githubUrl || "#projects"}
+                        target={project.githubUrl ? "_blank" : undefined}
+                        rel={project.githubUrl ? "noopener noreferrer" : undefined}
+                        onClick={(e) =>
+                          handleLinkClick(
+                            e,
+                            project.githubUrl,
+                            project.name,
+                            "GitHub Repository"
+                          )
+                        }
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-colors"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        <span>GitHub Repository</span>
+                      </a>
+                    </>
+                  ) : (
+                    <div className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-brand/30 bg-brand/10 px-3.5 py-2.5 text-xs font-semibold text-brand-dark dark:text-brand-light">
+                      <Clock className="h-3.5 w-3.5" />
+                      <span>Under Process — Coming Soon</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.article>

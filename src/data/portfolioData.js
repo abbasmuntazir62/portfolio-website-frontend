@@ -214,15 +214,15 @@ export const projectsData = [
   },
   {
     id: "project-3",
-    name: "Project 3",
+    name: "Upcoming Project (Under Process)",
     image: projectPlaceholder3,
     description:
-      "Short project description placeholder. Replace this text with a concise overview of the problem solved, architecture, and user impact.",
-    technologies: ["Technology 1", "Technology 2", "Technology 3"],
+      "Currently under development. A new full-stack application is in progress and will be showcased here with a live deployment and source repository soon.",
+    technologies: ["Under Process", "Full Stack", "Coming Soon"],
     features: [
-      "Key feature placeholder 1 — core functionality highlight.",
-      "Key feature placeholder 2 — performance or UX highlight.",
-      "Key feature placeholder 3 — backend or integration highlight.",
+      "Core architecture and UI design currently in progress.",
+      "Backend API and database integration under active development.",
+      "Live demo and GitHub repository will be published soon.",
     ],
     liveUrl: "",
     githubUrl: "",
