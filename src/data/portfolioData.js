@@ -1,6 +1,6 @@
 import profilePhoto from "../assets/images/profile.jpg";
 import agrisetuPreview from "../assets/images/agrisetu-preview.jpg";
-import projectPlaceholder2 from "../assets/images/project-placeholder-2.svg";
+import campuscarePreview from "../assets/images/campuscare-preview.jpg";
 import projectPlaceholder3 from "../assets/images/project-placeholder-3.svg";
 import sihCertificate from "../assets/certificates/sih-2026.jpg";
 import techtrixCertificate from "../assets/certificates/techtrix-26.jpg";
@@ -192,18 +192,25 @@ export const projectsData = [
   },
   {
     id: "project-2",
-    name: "Project 2",
-    image: projectPlaceholder2,
+    name: "CampusCare – College Complaint Management Portal",
+    image: campuscarePreview,
     description:
-      "Short project description placeholder. Replace this text with a concise overview of the problem solved, architecture, and user impact.",
-    technologies: ["Technology 1", "Technology 2", "Technology 3"],
-    features: [
-      "Key feature placeholder 1 — core functionality highlight.",
-      "Key feature placeholder 2 — performance or UX highlight.",
-      "Key feature placeholder 3 — backend or integration highlight.",
+      "CampusCare is a college complaint management portal that simplifies the process of submitting, managing, and tracking student complaints. Students can report campus-related issues, while administrators can organize, prioritize, and monitor complaints until resolution.",
+    technologies: [
+      "React.js",
+      "Vite.js",
+      "Tailwind CSS",
+      "Supabase",
+      "JavaScript",
     ],
-    liveUrl: "",
-    githubUrl: "",
+    features: [
+      "Online Complaint Submission – Students can submit complaints related to college facilities and campus issues.",
+      "Complaint Status Tracking – Track complaints through Pending, In Progress, and Resolved statuses.",
+      "Admin Complaint Management – Administrators can manage, categorize, and prioritize student complaints.",
+    ],
+    liveUrl: "https://campus-care-complaint-management-po.vercel.app/",
+    githubUrl:
+      "https://github.com/abbasmuntazir62/Campus-Care-complaint-management-portal-",
   },
   {
     id: "project-3",
